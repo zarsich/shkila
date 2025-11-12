@@ -42,3 +42,7 @@
 
 # CLion file
 *.idea/
+
+# test files
+*.test.cpp
+*.test

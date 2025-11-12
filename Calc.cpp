@@ -1,6 +1,4 @@
-//
-// Created by Arsewa on 11.10.25.
-//
+
 #include <iostream>
 #include <iomanip>
 
@@ -15,17 +13,22 @@ int main()
 
     cin >> a >> slash >> b >> oper >> c >> slash >> d;
 
-    if (oper == '+') {
-        cout << (a * d + b * c) << '/' << b * d << " = " << (a * d + b * c) / (b * d) << endl;
+    switch (oper) {
+        case '+':{
+            cout << (a * d + b * c) << '/' << b * d << " = " << (a * d + b * c) / (b * d) << endl;
+            break;
+        }
+        case '-': {
+            cout << (a * d - b * c) << '/' << b * d << " = " << (a * d - b * c) / (b * d) << endl;
+            break;
+        }
+        case '*': {
+            cout << a * c << '/' << b * d << " = " << a * c / b / d << endl;
+            break;
+        }
+        case '/': {
+            cout << a * d << '/' << b * c << " = " << a * d / b / c << endl;
+            break;
+        }
     }
-    else if (oper == '-') {
-        cout << (a * d - b * c) << '/' << b * d << " = " << (a * d - b * c) / (b * d) << endl;
-    }
-    else if (oper == '*') {
-        cout << a * c << '/' << b * d << " = " << a * c / b / d << endl;
-    }
-    else if (oper == '/') {
-        cout << a * d << '/' << b * c << " = " << a * d / b / c << endl;
-    }
-
 }
