@@ -11,6 +11,7 @@ void makeMap(int size);
 void makeMap(int size, int cx, int cy);
 
 int mapSize;
+int skinColorFlag = 0;
 
 int main()
 {
@@ -42,23 +43,16 @@ int main()
         cin >> direction;
 
         switch (direction) {
-            case ('N', 'n'): {
-                coordinateY -= 1;
-                break;
-            }
-            case ('S', 's'): {
-                coordinateY += 1;
-                break;
-            }
-            case ('E', 'e'): {
-                coordinateX += 1;
-                break;
-            }
-            case ('W','w'): {
-                coordinateX -= 1;
-                break;
-            }
-                case ('O', 'o'): {}
+            case 'N': { coordinateY -= 1; break;}
+            case 'n': { coordinateY -= 1; break;}
+            case 'S': { coordinateY += 1; break;}
+            case 's': { coordinateY += 1; break;}
+            case 'E': { coordinateX += 1; break;}
+            case 'e': { coordinateX += 1; break;}
+            case 'W': { coordinateX -= 1; break;}
+            case 'w': { coordinateX -= 1; break;}
+            case 'O': {break;}
+            case 'o': {break;}
             default: {break;}
         }
 
@@ -70,11 +64,17 @@ int main()
         else {
             walkCounter = 1;
         }
-//ocean event
+
         if (walkCounter > 3) {
+            //ocean event
             if (lastLocation == 1) {
-                cout << "You drowned" << endl;
+                cout << "You drowned\n Game Over " << endl;
                 return 0;
+            }
+            //beach event
+            if (lastLocation == 2) {
+                cout << "You're a bit burnt)" << endl;
+                skinColorFlag = 1;
             }
         }
 
@@ -134,6 +134,10 @@ void makeMap(int size, int cx, int cy) {
         for (int k = 0; k < 3; k++) {
             for (int j = 1; j < size + 1; j++) {
                 if (cx == j && cy == i) {
+                    if (skinColorFlag == 1) {
+                        cout << " \e[1;30m III  \e[0m|";
+                        continue;
+                    }
                     cout << " \e[1;35m III  \e[0m|";
                     continue;
                 }
@@ -159,4 +163,5 @@ void makeMap(int size, int cx, int cy) {
         }
         cout << endl;
     }
+    cout << endl;
 }
