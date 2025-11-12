@@ -11,50 +11,75 @@ void makeMap(int size);
 void makeMap(int size, int cx, int cy);
 
 int mapSize;
-int coordinateX; int coordinateY;
 
 int main()
 {
-    // field 3x3
     // left top corner - ocean, dioganal - beach, right down corner - field;
+    int coordinateX; int coordinateY;
     char comma;
     char direction;
 
     cout << "Введите размерность поля: ";
     cin >> mapSize;
+    if (mapSize < 1) {return 1;}
     makeMap(mapSize);
 
     cout << "Введите текущие ваши координаты(x,y): ";
     cin >> coordinateX >> comma >> coordinateY;
+    if (coordinateX < 1 || coordinateX > mapSize || coordinateY < 1 || coordinateY > mapSize) {return 2;}
 
     cout << getLocationString(coordinateX, coordinateY) << endl;
 
     makeMap(mapSize, coordinateX, coordinateY);
 
-    while (direction != 0) {
+
+    int walkCounter = 0;
+    while (direction != 'q') {
         int lastLocation = getLocation(coordinateX, coordinateY);
-        cout << setw(8 * mapSize) << "           N\n        ↖  ↑  ↗\n     W  ←  ⊕  →  E\n        ↙  ↓  ↘\n           S\n";
+        cout << setw(8 * mapSize) << "           N\n        ↖  ↑  ↗\n     W  ←  O  →  E\n        ↙  ↓  ↘\n           S\n     Q — end journey\n";
+
         cout << "Your next movement direction: ";
         cin >> direction;
 
         switch (direction) {
-            case 'N': {
+            case ('N', 'n'): {
                 coordinateY -= 1;
                 break;
             }
-            case 'S': {
+            case ('S', 's'): {
                 coordinateY += 1;
                 break;
             }
-            case 'E': {
+            case ('E', 'e'): {
                 coordinateX += 1;
                 break;
             }
-            case 'W': {
+            case ('W','w'): {
                 coordinateX -= 1;
                 break;
             }
+                case ('O', 'o'): {}
+            default: {break;}
         }
+
+        int currentLocation = getLocation(coordinateX, coordinateY);
+
+        if (currentLocation == lastLocation) {
+            walkCounter++;
+        }
+        else {
+            walkCounter = 1;
+        }
+//ocean event
+        if (walkCounter > 3) {
+            if (lastLocation == 1) {
+                cout << "You drowned" << endl;
+                return 0;
+            }
+        }
+
+
+
         cout << getLocationString(coordinateX, coordinateY) << endl;
         makeMap(mapSize, coordinateX, coordinateY);
     }
@@ -80,7 +105,7 @@ void makeMap(int size) {
     for (int i = 1; i < size + 1; i++) {
         for (int k = 0; k < 3; k++) {
             for (int j = 1; j < size + 1; j++) {
-                switch (getLocation(j, i) {
+                switch (getLocation(j, i)) {
                     case 1: {
                         cout << " \e[1;34m ooo  \e[0m|";
                         break;
