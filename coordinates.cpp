@@ -9,23 +9,24 @@ const char* getLocationString(int cx, int cy);
 int getLocation(int cx, int cy);
 void makeMap(int size);
 void makeMap(int size, int cx, int cy);
+void move(char direction, int&cx, int&cy);
 
 int mapSize;
 int skinColorFlag = 0;
 
-int main()
-{
+int main() {
     // left top corner - ocean, dioganal - beach, right down corner - field;
     int coordinateX; int coordinateY;
     char comma;
     char direction;
 
-    cout << "Введите размерность поля: ";
+    // display map
+    cout << "Enter the field size(one number): ";
     cin >> mapSize;
     if (mapSize < 1) {return 1;}
     makeMap(mapSize);
 
-    cout << "Введите текущие ваши координаты(x,y): ";
+    cout << "Enter your current coordinates(x,y): ";
     cin >> coordinateX >> comma >> coordinateY;
     if (coordinateX < 1 || coordinateX > mapSize || coordinateY < 1 || coordinateY > mapSize) {return 2;}
 
@@ -33,28 +34,22 @@ int main()
 
     makeMap(mapSize, coordinateX, coordinateY);
 
-
     int walkCounter = 0;
     while (direction != 'q') {
         int lastLocation = getLocation(coordinateX, coordinateY);
-        cout << setw(8 * mapSize) << "           N\n        ↖  ↑  ↗\n     W  ←  O  →  E\n        ↙  ↓  ↘\n           S\n     Q — end journey\n";
+        cout << setw(8 * mapSize) << "           N\n"
+                                       "        ↖  ↑  ↗\n"
+                                       "     W  ←  O  →  E\n"
+                                       "        ↙  ↓  ↘\n"
+                                       "           S\n"
+                                       "    Q — end journey\n";
 
         cout << "Your next movement direction: ";
         cin >> direction;
 
-        switch (direction) {
-            case 'N': { coordinateY -= 1; break;}
-            case 'n': { coordinateY -= 1; break;}
-            case 'S': { coordinateY += 1; break;}
-            case 's': { coordinateY += 1; break;}
-            case 'E': { coordinateX += 1; break;}
-            case 'e': { coordinateX += 1; break;}
-            case 'W': { coordinateX -= 1; break;}
-            case 'w': { coordinateX -= 1; break;}
-            case 'O': {break;}
-            case 'o': {break;}
-            default: {break;}
-        }
+        if (direction == 'q'|| direction == 'Q') {return 0;}
+
+        move(direction, coordinateX, coordinateY);
 
         int currentLocation = getLocation(coordinateX, coordinateY);
 
@@ -78,14 +73,27 @@ int main()
             }
         }
 
-
-
         cout << getLocationString(coordinateX, coordinateY) << endl;
         makeMap(mapSize, coordinateX, coordinateY);
     }
 
 }
 
+void move(char direction, int&cx, int&cy) {
+    switch (direction) {
+        case 'N': { cy--; break;}
+        case 'n': { cy--; break;}
+        case 'S': { cy++; break;}
+        case 's': { cy++; break;}
+        case 'E': { cx++; break;}
+        case 'e': { cx++; break;}
+        case 'W': { cx--; break;}
+        case 'w': { cx--; break;}
+        case 'O': {break;}
+        case 'o': {break;}
+        default: {break;}
+    }
+}
 
 const char* getLocationString(int cx, int cy) {
     if (cx + cy < mapSize + 1) return "\e[1;34m ocean \e[0m";
